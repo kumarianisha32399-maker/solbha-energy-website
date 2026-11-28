@@ -44,7 +44,8 @@ function AdminLogin() {
           <h1 className="mt-4 text-2xl font-extrabold text-primary">Admin Login</h1>
           <div className="mt-5 flex gap-2 rounded-sm border border-accent/40 bg-accent/10 p-3 text-xs text-charcoal">
             <Info className="h-4 w-4 shrink-0 text-accent" />
-            <div><strong>Demo credentials</strong><br />Email: {DEMO_ADMIN.email}<br />Password: {DEMO_ADMIN.password}<br /><span className="text-muted-foreground">Frontend-only demo login – not production security.</span></div>
+            <div><strong>Demo credentials</strong><br />Email: {DEMO_ADMIN.email}<br />Password: {DEMO_ADMIN.password}<br /><span className="text-muted-foreground">Frontend-only demo login – not production security.</span>
+              <button type="button" onClick={() => { setEmail(DEMO_ADMIN.email); setPassword(DEMO_ADMIN.password); setErr(""); }} className="mt-2 block rounded-sm bg-accent px-3 py-1.5 text-xs font-bold text-accent-foreground hover:brightness-110">Auto-fill Demo Credentials</button></div>
           </div>
           <label className="mt-6 block text-sm font-semibold text-charcoal">Email
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 w-full rounded-sm border border-input px-3 py-3" />
