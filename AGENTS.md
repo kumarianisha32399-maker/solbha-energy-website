@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content (services, projects, founders, enquiries, editable copy) lives in src/lib/data.ts defaults plus a browser-stored demo store (src/lib/store.tsx); why: client asked for a frontend-only demo with no backend.
+- Admin login is a frontend demo check (src/lib/validate.ts) with a session flag; why: not real security, replace with real sign-in when a backend is added.
+- Header, footer and floating contact buttons render in __root.tsx and are hidden on /admin paths; why: one shared public layout.
+- Images are Unsplash URLs rendered through SafeImage, which falls back to a branded placeholder; why: no broken images.
