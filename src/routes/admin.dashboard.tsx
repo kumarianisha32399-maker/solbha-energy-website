@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  Briefcase, FileText, Image as ImageIcon, Inbox, Info, LayoutDashboard, LogOut, Menu, Settings, Share2, UserSquare, Users, Wrench, X,
+  Briefcase, FileText, Inbox, Info, LayoutDashboard, LogOut, Menu, Settings, Share2, UserSquare, Users, Wrench, X,
 } from "lucide-react";
 import { PROJECT_CATEGORIES, type Enquiry, type Project, type Service } from "@/lib/data";
 import { ADMIN_KEY, uid, useStore } from "@/lib/store";
@@ -13,7 +13,6 @@ const TABS = [
   { id: "overview", label: "Dashboard Overview", icon: LayoutDashboard },
   { id: "services", label: "Manage Services", icon: Wrench },
   { id: "projects", label: "Manage Projects", icon: Briefcase },
-  { id: "gallery", label: "Project Gallery", icon: ImageIcon },
   { id: "founders", label: "Manage Founders", icon: Users },
   { id: "about", label: "About Us Content", icon: UserSquare },
   { id: "enquiries", label: "Contact Enquiries", icon: Inbox },
@@ -27,8 +26,6 @@ export const Route = createFileRoute("/admin/dashboard")({
   head: () => ({ meta: [{ title: "Admin Dashboard | SOLBHA ENERGY LLP" }, { name: "robots", content: "noindex" }] }),
   component: Dashboard,
 });
-
-type GalleryRow = { id: string; project: string; url: string };
 
 function Dashboard() {
   const nav = useNavigate();
@@ -44,10 +41,6 @@ function Dashboard() {
 
   const logout = () => { sessionStorage.removeItem(ADMIN_KEY); void nav({ to: "/admin/login" }); };
   const current = TABS.find((t) => t.id === tab) ?? TABS[0];
-
-  const gallery: GalleryRow[] = store.projects.flatMap((p) => p.images.map((url, i) => ({ id: `${p.id}::${i}::${url.slice(-24)}`, project: p.title, url })));
-  const setGallery = (rows: GalleryRow[]) =>
-    store.set("projects", store.projects.map((p) => ({ ...p, images: rows.filter((r) => r.project === p.title).map((r) => r.url) })));
 
   return (
     <div className="min-h-screen bg-secondary lg:grid lg:grid-cols-[260px_1fr]">
@@ -119,12 +112,6 @@ function Dashboard() {
               filterKey="category" filterOptions={PROJECT_CATEGORIES}
               fields={[{ key: "title", label: "Title" }, { key: "category", label: "Category", type: "select", options: PROJECT_CATEGORIES }, { key: "description", label: "Description", type: "textarea" }, { key: "images", label: "Images", type: "images" }]}
               newRow={() => ({ id: uid(), title: "", category: PROJECT_CATEGORIES[0] ?? "", description: "", images: [] })} />
-          )}
-          {current.id === "gallery" && (
-            <CrudTable<GalleryRow> title="Project Gallery" rows={gallery} onChange={setGallery} columns={["project", "url"]}
-              filterKey="project" filterOptions={store.projects.map((p) => p.title)}
-              fields={[{ key: "project", label: "Project", type: "select", options: store.projects.map((p) => p.title) }, { key: "url", label: "Image", type: "image" }]}
-              newRow={() => ({ id: uid(), project: store.projects[0]?.title ?? "", url: "" })} />
           )}
           {current.id === "founders" && (
             <CrudTable title="Founders" rows={store.founders} onChange={(r) => store.set("founders", r)} columns={["name", "designation"]}
